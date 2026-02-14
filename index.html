@@ -1,0 +1,1572 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Chinese Shop - প্রিমিয়াম ওয়াচ কালেকশন</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: 45, 93%, 47%;
+            --gold-light: 45, 100%, 55%;
+            --navy-deep: 220, 50%, 8%;
+            --navy-medium: 220, 45%, 12%;
+            --primary: var(--gold);
+            --primary-foreground: 220, 50%, 8%;
+            --background: 220, 50%, 8%;
+            --foreground: 60, 10%, 98%;
+            --muted: 220, 30%, 20%;
+            --muted-foreground: 220, 15%, 65%;
+            --secondary: 220, 40%, 15%;
+            --border: 220, 30%, 20%;
+            --accent: 45, 70%, 50%;
+        }
+
+        body {
+            font-family: 'Noto Sans Bengali', sans-serif;
+            background: linear-gradient(135deg, hsl(220, 50%, 8%) 0%, hsl(220, 45%, 12%) 50%, hsl(220, 40%, 10%) 100%);
+            color: hsl(60, 10%, 98%);
+            line-height: 1.6;
+        }
+
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        /* Gradient Text */
+        .text-gradient-gold {
+            background: linear-gradient(135deg, hsl(45, 93%, 47%), hsl(45, 100%, 55%), hsl(35, 100%, 60%));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Glass Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background: linear-gradient(135deg, hsl(45, 93%, 47%), hsl(45, 100%, 55%));
+            color: hsl(220, 50%, 8%);
+            padding: 16px 32px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px hsla(45, 93%, 47%, 0.4);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 30px hsla(45, 93%, 47%, 0.5);
+        }
+
+        /* ========== HERO SECTION ========== */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 20%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, hsla(45, 93%, 47%, 0.15), transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        @media (min-width: 768px) {
+            .hero-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: hsla(45, 93%, 47%, 0.1);
+            border: 1px solid hsla(45, 93%, 47%, 0.3);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 14px;
+            color: hsl(45, 93%, 47%);
+            margin-bottom: 24px;
+        }
+
+        .hero-title {
+            font-size: 36px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        @media (min-width: 768px) {
+            .hero-title {
+                font-size: 48px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .hero-title {
+                font-size: 56px;
+            }
+        }
+
+        .hero-subtitle {
+            font-size: 18px;
+            color: hsl(220, 15%, 65%);
+            margin-bottom: 32px;
+            max-width: 500px;
+        }
+
+        .hero-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .hero-feature {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: hsl(220, 15%, 65%);
+        }
+
+        .hero-feature svg {
+            color: hsl(45, 93%, 47%);
+        }
+
+        .hero-image-wrapper {
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-image {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 24px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-price-badge {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, hsl(45, 93%, 47%), hsl(45, 100%, 55%));
+            color: hsl(220, 50%, 8%);
+            padding: 16px 24px;
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        .hero-price-badge .price {
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .hero-price-badge .original-price {
+            text-decoration: line-through;
+            opacity: 0.7;
+            font-size: 14px;
+        }
+
+        /* ========== WHY CHOOSE US ========== */
+        .why-section {
+            padding: 80px 0;
+            background: hsl(220, 45%, 12%);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 48px;
+        }
+
+        @media (min-width: 768px) {
+            .section-title {
+                font-size: 40px;
+            }
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        @media (min-width: 768px) {
+            .why-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .why-grid {
+                grid-template-columns: repeat(5, 1fr);
+            }
+        }
+
+        .why-card {
+            text-align: center;
+            padding: 24px;
+            border-radius: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .why-card:hover {
+            background: hsla(45, 93%, 47%, 0.05);
+            transform: translateY(-5px);
+        }
+
+        .why-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, hsla(45, 93%, 47%, 0.2), hsla(45, 93%, 47%, 0.1));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+        }
+
+        .why-icon svg {
+            width: 28px;
+            height: 28px;
+            color: hsl(45, 93%, 47%);
+        }
+
+        .why-card h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .why-card p {
+            font-size: 14px;
+            color: hsl(220, 15%, 65%);
+        }
+
+        /* ========== PRODUCT SECTIONS ========== */
+        .product-section {
+            padding: 80px 0;
+        }
+
+        .product-section.alt-bg {
+            background: hsl(220, 45%, 12%);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        @media (min-width: 768px) {
+            .product-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .product-image {
+            width: 100%;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .product-content h2 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        @media (min-width: 768px) {
+            .product-content h2 {
+                font-size: 40px;
+            }
+        }
+
+        .product-content .subtitle {
+            font-size: 18px;
+            color: hsl(220, 15%, 65%);
+            margin-bottom: 24px;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin-bottom: 32px;
+        }
+
+        .feature-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid hsla(220, 30%, 20%, 0.5);
+        }
+
+        .feature-list li svg {
+            width: 24px;
+            height: 24px;
+            color: hsl(45, 93%, 47%);
+            flex-shrink: 0;
+        }
+
+        .product-price {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .product-price .current {
+            font-size: 36px;
+            font-weight: 700;
+            color: hsl(45, 93%, 47%);
+        }
+
+        .product-price .original {
+            font-size: 20px;
+            text-decoration: line-through;
+            color: hsl(220, 15%, 65%);
+        }
+
+        .product-price .discount {
+            background: hsl(0, 70%, 50%);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* ========== SPECIAL OFFER ========== */
+        .offer-section {
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .offer-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 25%;
+            width: 300px;
+            height: 300px;
+            background: hsla(45, 93%, 47%, 0.1);
+            border-radius: 50%;
+            filter: blur(80px);
+        }
+
+        .offer-card {
+            text-align: center;
+            padding: 48px;
+            border-radius: 24px;
+            border: 1px solid hsla(45, 93%, 47%, 0.3);
+            position: relative;
+        }
+
+        .offer-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: hsl(45, 93%, 47%);
+            color: hsl(220, 50%, 8%);
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+
+        .offer-card h2 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        @media (min-width: 768px) {
+            .offer-card h2 {
+                font-size: 40px;
+            }
+        }
+
+        .offer-card .subtitle {
+            font-size: 18px;
+            color: hsl(220, 15%, 65%);
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .offer-highlights {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .offer-highlights {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .offer-highlight {
+            text-align: center;
+            padding: 16px;
+        }
+
+        .offer-highlight-icon {
+            width: 56px;
+            height: 56px;
+            background: hsla(45, 93%, 47%, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+        }
+
+        .offer-highlight-icon svg {
+            width: 28px;
+            height: 28px;
+            color: hsl(45, 93%, 47%);
+        }
+
+        .offer-highlight h4 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .offer-highlight p {
+            font-size: 14px;
+            color: hsl(220, 15%, 65%);
+        }
+
+        /* ========== REVIEWS ========== */
+        .reviews-section {
+            padding: 80px 0;
+            background: hsl(220, 45%, 12%);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+
+        @media (min-width: 768px) {
+            .reviews-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .review-card {
+            padding: 24px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .review-stars {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 16px;
+        }
+
+        .review-stars svg {
+            width: 20px;
+            height: 20px;
+            fill: hsl(45, 93%, 47%);
+            color: hsl(45, 93%, 47%);
+        }
+
+        .review-text {
+            font-size: 16px;
+            color: hsl(220, 15%, 75%);
+            margin-bottom: 16px;
+            font-style: italic;
+        }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .review-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, hsl(45, 93%, 47%), hsl(200, 70%, 50%));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: hsl(220, 50%, 8%);
+        }
+
+        .review-author-info h4 {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .review-author-info p {
+            font-size: 14px;
+            color: hsl(220, 15%, 65%);
+        }
+
+        .review-verified {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 12px;
+            color: hsl(120, 60%, 50%);
+        }
+
+        /* ========== ORDER FORM ========== */
+        .order-section {
+            padding: 80px 0;
+        }
+
+        .order-form-wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .order-form {
+            padding: 40px;
+            border-radius: 24px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            padding: 14px 16px;
+            background: hsla(220, 40%, 15%, 0.5);
+            border: 1px solid hsl(220, 30%, 20%);
+            border-radius: 8px;
+            color: hsl(60, 10%, 98%);
+            font-size: 16px;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: hsl(45, 93%, 47%);
+        }
+
+        .form-textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+
+        @media (min-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        /* Product Selection */
+        .product-selection {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        @media (max-width: 768px) {
+            .product-selection {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .product-option {
+            position: relative;
+            padding: 20px;
+            border-radius: 16px;
+            border: 2px solid hsl(220, 30%, 20%);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .product-option:hover {
+            border-color: hsla(45, 93%, 47%, 0.5);
+        }
+
+        .product-option.selected {
+            border-color: hsl(45, 93%, 47%);
+            background: hsla(45, 93%, 47%, 0.1);
+        }
+
+        .product-option input {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .product-option-image {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 12px;
+        }
+
+        .product-option h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .product-option .price {
+            font-size: 20px;
+            font-weight: 700;
+            color: hsl(45, 93%, 47%);
+        }
+
+        .product-option .original-price {
+            font-size: 14px;
+            text-decoration: line-through;
+            color: hsl(220, 15%, 65%);
+            margin-left: 8px;
+        }
+
+        .product-option .check-icon {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            width: 24px;
+            height: 24px;
+            background: hsl(45, 93%, 47%);
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-option.selected .check-icon {
+            display: flex;
+        }
+
+        /* Order Summary */
+        .order-summary {
+            background: hsla(220, 40%, 15%, 0.3);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .order-summary h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+        }
+
+        .summary-row.total {
+            border-top: 1px solid hsl(220, 30%, 20%);
+            margin-top: 8px;
+            padding-top: 16px;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .summary-row.total .price {
+            color: hsl(45, 93%, 47%);
+            font-size: 24px;
+        }
+
+        .free-text {
+            color: hsl(120, 60%, 50%);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 20px 32px;
+            font-size: 20px;
+        }
+
+        /* ========== TRUST SECTION ========== */
+        .trust-section {
+            padding: 60px 0;
+            background: hsl(220, 45%, 12%);
+            border-top: 1px solid hsl(220, 30%, 20%);
+        }
+
+        .trust-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+        }
+
+        @media (min-width: 768px) {
+            .trust-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .trust-item {
+            text-align: center;
+        }
+
+        .trust-icon {
+            width: 56px;
+            height: 56px;
+            background: hsla(45, 93%, 47%, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+        }
+
+        .trust-icon svg {
+            width: 28px;
+            height: 28px;
+            color: hsl(45, 93%, 47%);
+        }
+
+        .trust-item h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .trust-item p {
+            font-size: 14px;
+            color: hsl(220, 15%, 65%);
+        }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            padding: 60px 0 30px;
+            background: hsl(220, 50%, 8%);
+            border-top: 1px solid hsl(220, 30%, 20%);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        @media (min-width: 768px) {
+            .footer-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .footer-brand h3 {
+            font-size: 24px;
+            color: hsl(45, 93%, 47%);
+            margin-bottom: 16px;
+        }
+
+        .footer-brand p {
+            color: hsl(220, 15%, 65%);
+            margin-bottom: 16px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: hsl(220, 40%, 15%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: hsl(60, 10%, 98%);
+            transition: background 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: hsla(45, 93%, 47%, 0.2);
+        }
+
+        .footer-links h4,
+        .footer-contact h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 8px;
+        }
+
+        .footer-links a {
+            color: hsl(220, 15%, 65%);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: hsl(45, 93%, 47%);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            color: hsl(220, 15%, 65%);
+        }
+
+        .contact-item svg {
+            width: 20px;
+            height: 20px;
+            color: hsl(45, 93%, 47%);
+            flex-shrink: 0;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid hsl(220, 30%, 20%);
+            color: hsl(220, 15%, 65%);
+        }
+
+        /* Animations */
+        @keyframes pulse-gold {
+            0%, 100% {
+                box-shadow: 0 4px 20px hsla(45, 93%, 47%, 0.4);
+            }
+            50% {
+                box-shadow: 0 4px 30px hsla(45, 93%, 47%, 0.6);
+            }
+        }
+
+        .animate-pulse-gold {
+            animation: pulse-gold 2s infinite;
+        }
+
+        /* Scroll to order functionality */
+        .scroll-to-order {
+            cursor: pointer;
+        }
+    </style>
+
+
+<meta name="twitter:image" content="https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/f7bd58fb-b35f-45bd-9015-58c98d977aa5/id-preview-9905383a--31facfad-bff6-4031-b8ed-f4470c38a5df.lovable.app-1770046250965.png" /></head>
+<body>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                        </svg>
+                        প্রিমিয়াম কোয়ালিটি
+                    </div>
+                    <h1 class="hero-title font-display">
+                        স্টাইল ও টেকনোলজির <span class="text-gradient-gold">পারফেক্ট কম্বিনেশন</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        Smart Chinese Shop থেকে কিনুন প্রিমিয়াম স্মার্ট ওয়াচ ও ক্লাসিক অ্যানালগ ওয়াচ — সেরা দামে, সেরা মানে
+                    </p>
+                    <div class="hero-features">
+                        <div class="hero-feature">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12l5 5L20 7"/>
+                            </svg>
+                            ফ্রি ডেলিভারি
+                        </div>
+                        <div class="hero-feature">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12l5 5L20 7"/>
+                            </svg>
+                            ক্যাশ অন ডেলিভারি
+                        </div>
+                        <div class="hero-feature">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12l5 5L20 7"/>
+                            </svg>
+                            ৭ দিন রিপ্লেসমেন্ট
+                        </div>
+                    </div>
+                    <button class="btn-primary animate-pulse-gold scroll-to-order" onclick="document.getElementById('order-form').scrollIntoView({behavior: 'smooth'})">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                        </svg>
+                        এখনই অর্ডার করুন
+                    </button>
+                </div>
+                <div class="hero-image-wrapper">
+                    <img src="http://asif.fwh.is/wp-content/uploads/2026/02/WhatsApp-Image-2026-02-02-at-6.08.20-PM.jpeg" alt="Smart Watch" class="hero-image">
+                    <div class="hero-price-badge">
+                        <div class="original-price">৳৩,৫০০</div>
+                        <div class="price">৳১,৯৯৯</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY CHOOSE US -->
+    <section class="why-section">
+        <div class="container">
+            <h2 class="section-title font-display">কেন <span class="text-gradient-gold">আমাদের</span> থেকে কিনবেন?</h2>
+            <div class="why-grid">
+                <div class="why-card">
+                    <div class="why-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            <path d="M9 12l2 2 4-4"/>
+                        </svg>
+                    </div>
+                    <h3>১০০% অরিজিনাল</h3>
+                    <p>সকল প্রোডাক্ট সরাসরি ফ্যাক্টরি থেকে আমদানি</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="8" r="7"/>
+                            <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>
+                        </svg>
+                    </div>
+                    <h3>প্রিমিয়াম কোয়ালিটি</h3>
+                    <p>উন্নত মানের উপকরণ ও ফিনিশিং</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                        </svg>
+                    </div>
+                    <h3>সাশ্রয়ী মূল্য</h3>
+                    <p>সেরা প্রোডাক্ট সেরা দামে</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+                            <circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+                        </svg>
+                    </div>
+                    <h3>দ্রুত ডেলিভারি</h3>
+                    <p>সারা বাংলাদেশে ২-৫ দিনে</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/>
+                        </svg>
+                    </div>
+                    <h3>ক্যাশ অন ডেলিভারি</h3>
+                    <p>পণ্য হাতে পেয়ে পেমেন্ট</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SMART WATCH SECTION -->
+    <section class="product-section">
+        <div class="container">
+            <div class="product-grid">
+                <div>
+                    <img src="http://asif.fwh.is/wp-content/uploads/2026/02/WhatsApp-Image-2026-02-02-at-6.08.18-PM.jpeg">
+                </div>
+                <div class="product-content">
+                    <h2 class="font-display">স্মার্ট লাইফের জন্য <span class="text-gradient-gold">স্মার্ট ওয়াচ</span></h2>
+                    <p class="subtitle">আপনার হেলথ ও ফিটনেস ট্র্যাক করুন সহজেই। স্টাইলিশ ডিজাইন ও এডভান্সড ফিচারস।</p>
+                    <ul class="feature-list">
+                        <li>
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                            </svg>
+                            হার্ট রেট মনিটর
+                        </li>
+                        <li>
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                            </svg>
+                            ব্লাড প্রেসার ট্র্যাকিং
+                        </li>
+                        <li>
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72"/>
+                            </svg>
+                            কল ও নোটিফিকেশন সাপোর্ট
+                        </li>
+                        <li>
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/>
+                            </svg>
+                            স্টাইলিশ টাচ ডিসপ্লে
+                        </li>
+                        <li>
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 18H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3.19M15 6h2.81a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H15"/>
+                                <line x1="23" y1="13" x2="23" y2="11"/><polyline points="11 6 7 12 13 12 9 18"/>
+                            </svg>
+                            দীর্ঘস্থায়ী ব্যাটারি
+                        </li>
+                    </ul>
+                    <div class="product-price">
+                        <span class="current">৳১,৯৯৯</span>
+                        <span class="original">৳৩,৫০০</span>
+                        <span class="discount">৪৩% ছাড়</span>
+                    </div>
+                    <button class="btn-primary scroll-to-order" onclick="document.getElementById('order-form').scrollIntoView({behavior: 'smooth'})">
+                        এখনই অর্ডার করুন
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ANALOG WATCH SECTION -->
+    <section class="product-section alt-bg">
+        <div class="container">
+            <div class="product-grid">
+                <div class="product-content">
+                    <h2 class="font-display">ক্লাসিক স্টাইল, <span class="text-gradient-gold">চিরন্তন এলিগ্যান্স</span></h2>
+                    <p class="subtitle">যারা ট্রেন্ড নয়, টাইমলেস স্টাইল পছন্দ করেন তাদের জন্য আমাদের অ্যানালগ কালেকশন।</p>
+                    <ul class="feature-list">
+                        <li>
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                            </svg>
+                            প্রিমিয়াম ডায়াল ও স্ট্র্যাপ
+                        </li>
+                        <li>
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                            </svg>
+                            ওয়াটার রেজিস্ট্যান্ট
+                        </li>
+                        <li>
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                            </svg>
+                            অফিস ও ক্যাজুয়াল
+                        </li>
+                        <li>
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                            </svg>
+                            দীর্ঘস্থায়ী মেশিনারি
+                        </li>
+                    </ul>
+                    <div class="product-price">
+                        <span class="current">৳১,৪৯৯</span>
+                        <span class="original">৳২,৫০০</span>
+                        <span class="discount">৪০% ছাড়</span>
+                    </div>
+                    <button class="btn-primary scroll-to-order" onclick="document.getElementById('order-form').scrollIntoView({behavior: 'smooth'})">
+                        এখনই অর্ডার করুন
+                    </button>
+                </div>
+                <div>
+                    <img src="http://asif.fwh.is/wp-content/uploads/2026/02/WhatsApp-Image-2026-02-02-at-6.08.20-PM.jpeg" alt="Analog Watch" class="product-image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SPECIAL OFFER -->
+    <section class="offer-section">
+        <div class="container">
+            <div class="offer-card glass-card">
+                <div class="offer-badge">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/>
+                    </svg>
+                    ৫০% পর্যন্ত ছাড়!
+                </div>
+                <h2 class="font-display">আজই অর্ডার করুন এবং <span class="text-gradient-gold">বিশেষ ছাড়</span> উপভোগ করুন!</h2>
+                <p class="subtitle">সীমিত সময়ের জন্য স্পেশাল অফার চলছে। এই সুযোগ হাতছাড়া করবেন না!</p>
+                <div class="offer-highlights">
+                    <div class="offer-highlight">
+                        <div class="offer-highlight-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+                                <circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+                            </svg>
+                        </div>
+                        <h4>ফ্রি ডেলিভারি</h4>
+                        <p>ঢাকার ভেতরে</p>
+                    </div>
+                    <div class="offer-highlight">
+                        <div class="offer-highlight-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
+                            </svg>
+                        </div>
+                        <h4>বোনাস গিফট</h4>
+                        <p>২টি কিনলে ১টি ফ্রি</p>
+                    </div>
+                    <div class="offer-highlight">
+                        <div class="offer-highlight-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                            </svg>
+                        </div>
+                        <h4>সীমিত অফার</h4>
+                        <p>শুধু এই সপ্তাহে</p>
+                    </div>
+                </div>
+                <button class="btn-primary animate-pulse-gold scroll-to-order" onclick="document.getElementById('order-form').scrollIntoView({behavior: 'smooth'})">
+                    এখনই অর্ডার করুন
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CUSTOMER REVIEWS -->
+    <section class="reviews-section">
+        <div class="container">
+            <h2 class="section-title font-display">আমাদের <span class="text-gradient-gold">সন্তুষ্ট গ্রাহকরা</span></h2>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-stars">
+                        <svg viewBox="0 0 24 24"><polygon fill="currentColor" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg viewBox="0 0 24 24"><polygon fill="currentColor" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg viewBox="0 0 24 24"><polygon fill="currentColor" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg viewBox="0 0 24 24"><polygon fill="currentColor" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg viewBox="0 0 24 24"><polygon fill="currentColor" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    </div>
+                    <p class="review-text">"অনেক ভালো মানের ঘড়ি। দাম অনুযায়ী অসাধারণ! ডেলিভারিও অনেক দ্রুত হয়েছে।"</p>
+                    <div class="review-author">
+                        <div class="review-avatar">রহ</div>
+                        <div class="review-author-info">
+                            <h4>রহিম উদ্দিন</h4>
+                            <p>ঢাকা</p>
+                            <span class="review-verified">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                                ভেরিফাইড ক্রেতা
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">
+                        <svg viewBox="0 0 24 24"><polygon fill="currentColor" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg viewBox="0 0 24 24"><polygon fill="currentColor" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg viewBox="0 0 24 24"><polygon fill="currentColor" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg viewBox="0 0 24 24"><polygon fill="currentColor" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg viewBox="0 0 24 24"><polygon fill="currentColor" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    </div>
+                    <p class="review-text">"স্মার্টওয়াচ নিয়ে অনেক সন্দেহ ছিল, কিন্তু এত সুন্দর প্রোডাক্ট পেয়ে অবাক! হেলথ ফিচারস সব ঠিকঠাক কাজ করছে।"</p>
+                    <div class="review-author">
+                        <div class="review-avatar">ফা</div>
+                        <div class="review-author-info">
+                            <h4>ফাতেমা আক্তার</h4>
+                            <p>চট্টগ্রাম</p>
+                            <span class="review-verified">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                                ভেরিফাইড ক্রেতা
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">
+                        <svg viewBox="0 0 24 24"><polygon fill="currentColor" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg viewBox="0 0 24 24"><polygon fill="currentColor" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg viewBox="0 0 24 24"><polygon fill="currentColor" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg viewBox="0 0 24 24"><polygon fill="currentColor" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg viewBox="0 0 24 24"><polygon fill="currentColor" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    </div>
+                    <p class="review-text">"বন্ধুর গিফট হিসেবে কিনেছিলাম। সে অনেক খুশি হয়েছে। প্যাকেজিংও অনেক সুন্দর ছিল।"</p>
+                    <div class="review-author">
+                        <div class="review-avatar">কা</div>
+                        <div class="review-author-info">
+                            <h4>কামরুল হাসান</h4>
+                            <p>সিলেট</p>
+                            <span class="review-verified">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                                ভেরিফাইড ক্রেতা
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ORDER FORM -->
+    <section class="order-section" id="order-form">
+        <div class="container">
+            <h2 class="section-title font-display">এখনই <span class="text-gradient-gold">অর্ডার করুন</span></h2>
+            <p style="text-align: center; color: hsl(220, 15%, 65%); font-size: 18px; margin-bottom: 40px;">ক্যাশ অন ডেলিভারি — পণ্য হাতে পেয়ে পেমেন্ট করুন</p>
+            <div class="order-form-wrapper">
+                <div class="order-form glass-card">
+                    <form id="orderFormElement">
+                        <!-- Product Selection -->
+                        <div class="form-group">
+                            <label class="form-label">প্রোডাক্ট সিলেক্ট করুন</label>
+                            <div class="product-selection">
+                                <label class="product-option selected" data-product="smartwatch" data-price="1999">
+                                    <input type="radio" name="product" value="smartwatch" checked>
+                                    <img src="http://asif.fwh.is/wp-content/uploads/2026/02/WhatsApp-Image-2026-02-02-at-6.08.20-PM.jpeg">
+                                    <h4>স্মার্ট ওয়াচ</h4>
+                                    <div>
+                                        <span class="price">৳১,৯৯৯</span>
+                                        <span class="original-price">৳৩,৫০০</span>
+                                    </div>
+                                    <div class="check-icon">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="hsl(220, 50%, 8%)" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg>
+                                    </div>
+                                </label>
+                                <label class="product-option" data-product="analog" data-price="1499">
+                                    <input type="radio" name="product" value="analog">
+                                    <img src="http://asif.fwh.is/wp-content/uploads/2026/02/WhatsApp-Image-2026-02-02-at-6.08.18-PM.jpeg" alt="Analog Watch" class="product-option-image">
+                                    <h4>অ্যানালগ ওয়াচ</h4>
+                                    <div>
+                                        <span class="price">৳১,৪৯৯</span>
+                                        <span class="original-price">৳২,৫০০</span>
+                                    </div>
+                                    <div class="check-icon">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="hsl(220, 50%, 8%)" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg>
+                                    </div>
+                                </label>
+                                <label class="product-option" data-product="both" data-price="2999">
+                                    <input type="radio" name="product" value="both">
+                                    <img src="http://asif.fwh.is/wp-content/uploads/2026/02/WhatsApp-Image-2026-02-02-at-6.08.18-PM.jpeg">
+                                    <h4>দুটোই (স্পেশাল)</h4>
+                                    <div>
+                                        <span class="price">৳২,৯৯৯</span>
+                                        <span class="original-price">৳৬,০০০</span>
+                                    </div>
+                                    <div class="check-icon">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="hsl(220, 50%, 8%)" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Customer Info -->
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="name">আপনার নাম *</label>
+                                <input type="text" id="name" name="name" class="form-input" placeholder="সম্পূর্ণ নাম লিখুন" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="phone">মোবাইল নম্বর *</label>
+                                <input type="tel" id="phone" name="phone" class="form-input" placeholder="০১XXXXXXXXX" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="address">সম্পূর্ণ ঠিকানা *</label>
+                            <textarea id="address" name="address" class="form-textarea" placeholder="বাড়ি নং, রোড, এলাকা, থানা, জেলা" required></textarea>
+                        </div>
+
+                        <!-- Order Summary -->
+                        <div class="order-summary">
+                            <h3>অর্ডার সামারি</h3>
+                            <div class="summary-row">
+                                <span id="selectedProductName">স্মার্ট ওয়াচ</span>
+                                <span id="selectedProductPrice">৳১,৯৯৯</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>ডেলিভারি চার্জ</span>
+                                <span class="free-text">ফ্রি</span>
+                            </div>
+                            <div class="summary-row total">
+                                <span>মোট</span>
+                                <span class="price" id="totalPrice">৳১,৯৯৯</span>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary submit-btn animate-pulse-gold">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="9" cy="21" r="1"/>
+                                <circle cx="20" cy="21" r="1"/>
+                                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                            </svg>
+                            অর্ডার কনফার্ম করুন
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRUST SECTION -->
+    <section class="trust-section">
+        <div class="container">
+            <div class="trust-grid">
+                <div class="trust-item">
+                    <div class="trust-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/>
+                        </svg>
+                    </div>
+                    <h4>ক্যাশ অন ডেলিভারি</h4>
+                    <p>পণ্য হাতে পেয়ে পেমেন্ট করুন</p>
+                </div>
+                <div class="trust-item">
+                    <div class="trust-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/>
+                            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+                        </svg>
+                    </div>
+                    <h4>৭ দিনের রিপ্লেসমেন্ট</h4>
+                    <p>কোনো সমস্যায় রিপ্লেসমেন্ট গ্যারান্টি</p>
+                </div>
+                <div class="trust-item">
+                    <div class="trust-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72"/>
+                        </svg>
+                    </div>
+                    <h4>২৪/৭ সাপোর্ট</h4>
+                    <p>যেকোনো সময় আমাদের সাথে যোগাযোগ করুন</p>
+                </div>
+                <div class="trust-item">
+                    <div class="trust-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                    </div>
+                    <h4>সিকিউর শপিং</h4>
+                    <p>আপনার তথ্য সম্পূর্ণ নিরাপদ</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3 class="font-display">Smart Chinese Shop</h3>
+                    <p>প্রিমিয়াম কোয়ালিটির স্মার্ট ওয়াচ ও অ্যানালগ ওয়াচের জন্য বাংলাদেশের বিশ্বস্ত ঠিকানা।</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>দ্রুত লিংক</h4>
+                    <ul>
+                        <li><a href="#products">প্রোডাক্টস</a></li>
+                        <li><a href="#order-form">অর্ডার করুন</a></li>
+                        <li><a href="#">রিটার্ন পলিসি</a></li>
+                        <li><a href="#">প্রাইভেসি পলিসি</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>যোগাযোগ</h4>
+                    <div class="contact-item">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72"/>
+                        </svg>
+                        <span>০১XXXXXXXXX</span>
+                    </div>
+                    <div class="contact-item">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+                        </svg>
+                        <span>info@smartchineseshop.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+                        </svg>
+                        <span>ঢাকা, বাংলাদেশ</span>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 Smart Chinese Shop. সর্বস্বত্ব সংরক্ষিত।</p>
+            </div>
+        </div>
+    </footer>
+
+<script>
+    // Product Selection
+    const productOptions = document.querySelectorAll('.product-option');
+
+    // Map product value to Bangla name
+    const productNames = {
+        'smartwatch': 'স্মার্ট ওয়াচ',
+        'analog': 'অ্যানালগ ওয়াচ',
+        'both': 'দুটোই (স্পেশাল অফার)'
+    };
+
+    // Summary elements
+    const productNameEl = document.getElementById('selectedProductName');
+    const productPriceEl = document.getElementById('selectedProductPrice');
+    const totalPriceEl = document.getElementById('totalPrice');
+
+    productOptions.forEach(option => {
+        option.addEventListener('click', function() {
+            // Remove previous selected class
+            productOptions.forEach(opt => opt.classList.remove('selected'));
+
+            // Add selected class to clicked
+            this.classList.add('selected');
+
+            // Check the radio input inside the clicked option
+            const radio = this.querySelector('input[type="radio"]');
+            radio.checked = true;
+
+            // Get product value and price
+            const productValue = radio.value; // smartwatch, analog, both
+            const price = this.dataset.price;
+
+            // Update summary
+            productNameEl.textContent = productNames[productValue]; // fixed
+            productPriceEl.textContent = '৳' + price;
+            totalPriceEl.textContent = '৳' + price;
+        });
+    });
+
+    // Form Submission with WhatsApp (emoji + Bangla fix)
+    document.getElementById('orderFormElement').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const name = document.getElementById('name').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        const address = document.getElementById('address').value.trim();
+        
+        // Selected product
+        const selectedOption = document.querySelector('.product-option.selected');
+        const productName = selectedOption.querySelector('h4').innerText;
+        const unitPrice = selectedOption.dataset.price;
+        const qty = 1; // Later add quantity input if needed
+        const totalPrice = unitPrice * qty;
+
+        // Validation
+        if(name.length < 2){
+            alert('নাম দিন');
+            return;
+        }
+        if(phone.length < 11){
+            alert('সঠিক মোবাইল নম্বর দিন');
+            return;
+        }
+        if(address.length < 10){
+            alert('সম্পূর্ণ ঠিকানা দিন');
+            return;
+        }
+        
+        const orderNumber = Math.floor(10000 + Math.random() * 90000);
+
+        // WhatsApp message (emoji safe)
+        const message = `🛒 নতুন অর্ডার #${orderNumber}\n\n` +
+                        `👤 নাম: ${name}\n` +
+                        `📞 মোবাইল: ${phone}\n` +
+                        `🏠 ঠিকানা: ${address}\n\n` +
+                        `⌚ প্রোডাক্ট: ${productName}\n` +
+                        `📦 পরিমাণ: ${qty}\n` +
+                        `💰 একক মূল্য: ৳${unitPrice}\n` +
+                        `🧾 মোট মূল্য: ৳${totalPrice}\n\n` +
+                        `🚚 ক্যাশ অন ডেলিভারি`;
+
+        const encodedMessage = encodeURIComponent(message); // Emoji + Bangla properly encoded
+
+        // Open WhatsApp
+        window.open(`https://wa.me/8801676778656?text=${encodedMessage}`, '_blank');
+
+        // Optional: Reset form after redirect
+        this.reset();
+        productOptions.forEach(opt => opt.classList.remove('selected'));
+        productOptions[0].classList.add('selected');
+        productOptions[0].querySelector('input').checked = true;
+        document.getElementById('selectedProductName').textContent = 'স্মার্ট ওয়াচ';
+        document.getElementById('selectedProductPrice').textContent = '৳১,৯৯৯';
+        document.getElementById('totalPrice').textContent = '৳১,৯৯৯';
+    });
+</script>
+
+</body>
+</html>
